@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026.12.13 21:55",
+  "lastUpdated": "2026.12.14 22:33",
   "ranks": [
     {
       "id": "yt1",
@@ -18,12 +18,12 @@
       },
       "rankChange": "▲1",
       "followers": {
-        "ko": "5만 뷰",
-        "en": "59K views"
+        "ko": "15만 뷰",
+        "en": "157K views"
       },
       "weeklyGrowth": {
-        "ko": "+1만",
-        "en": "+10K"
+        "ko": "+3만",
+        "en": "+30K"
       },
       "headline": {
         "ko": "Unprepared Breakup",
@@ -45,28 +45,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "MarvelKorea",
-        "en": "MarvelKorea"
+        "ko": "ABOentertainment",
+        "en": "ABOentertainment"
       },
-      "handle": "@MarvelKorea",
+      "handle": "@ABOentertainment",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲2",
       "followers": {
-        "ko": "154만 뷰",
-        "en": "1540K views"
+        "ko": "36만 뷰",
+        "en": "363K views"
       },
       "weeklyGrowth": {
-        "ko": "+30만",
-        "en": "+300K"
+        "ko": "+7만",
+        "en": "+70K"
       },
       "headline": {
-        "ko": "[어벤져스: 둠스데이] 코리아 스페셜 예고편",
-        "en": "[어벤져스: 둠스데이] 코리아 스페셜 예고편"
+        "ko": "[범죄도시5] 2027년 개봉 확정! 런칭 예고편 1 공개",
+        "en": "[범죄도시5] 2027년 개봉 확정! 런칭 예고편 1 공개"
       },
-      "viralTopic": "#MarvelKorea #인기급상승",
+      "viralTopic": "#ABOentertainmen #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -92,16 +92,16 @@
       },
       "rankChange": "▲3",
       "followers": {
-        "ko": "38만 뷰",
-        "en": "387K views"
+        "ko": "48만 뷰",
+        "en": "488K views"
       },
       "weeklyGrowth": {
-        "ko": "+7만",
-        "en": "+70K"
+        "ko": "+9만",
+        "en": "+90K"
       },
       "headline": {
-        "ko": "당근 없는 감독님과 칭찬이 고픈 선수｜SLL EP.08",
-        "en": "당근 없는 감독님과 칭찬이 고픈 선수｜SLL EP.08"
+        "ko": "대회 앞두고 처음으로 회초리를 든 감독님｜SLL EP.09",
+        "en": "대회 앞두고 처음으로 회초리를 든 감독님｜SLL EP.09"
       },
       "viralTopic": "#튜브김민교 #인기급상승",
       "growthFactor": {
@@ -119,28 +119,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "Yeso - Topic",
-        "en": "Yeso - Topic"
+        "ko": "Jung Seung Hwan - Topic",
+        "en": "Jung Seung Hwan - Topic"
       },
-      "handle": "@Yeso_-_Topic",
+      "handle": "@Jung_Seung_Hwan_-_To",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲4",
       "followers": {
-        "ko": "22만 뷰",
-        "en": "222K views"
+        "ko": "4만 뷰",
+        "en": "46K views"
       },
       "weeklyGrowth": {
-        "ko": "+4만",
-        "en": "+40K"
+        "ko": "+1만",
+        "en": "+10K"
       },
       "headline": {
-        "ko": "Could it be you?",
-        "en": "Could it be you?"
+        "ko": "After A Long Time",
+        "en": "After A Long Time"
       },
-      "viralTopic": "#Yeso-Topic #인기급상승",
+      "viralTopic": "#JungSeungHwan-T #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -156,28 +156,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "시온",
-        "en": "시온"
+        "ko": "이지금 [IU Official]",
+        "en": "이지금 [IU Official]"
       },
-      "handle": "@시온",
+      "handle": "@이지금_[IU_Official]",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲5",
       "followers": {
-        "ko": "48만 뷰",
-        "en": "481K views"
+        "ko": "57만 뷰",
+        "en": "572K views"
       },
       "weeklyGrowth": {
-        "ko": "+9만",
-        "en": "+90K"
+        "ko": "+11만",
+        "en": "+110K"
       },
       "headline": {
-        "ko": "위쳐 4: 벼랑 끝에 선 세계 - 첫 공개 트레일러",
-        "en": "위쳐 4: 벼랑 끝에 선 세계 - 첫 공개 트레일러"
+        "ko": "IU ‘stranger’ Trailer",
+        "en": "IU ‘stranger’ Trailer"
       },
-      "viralTopic": "#시온 #인기급상승",
+      "viralTopic": "#이지금[IUOfficial] #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
