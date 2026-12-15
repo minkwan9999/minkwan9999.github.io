@@ -1,0 +1,37 @@
+name: Auto Merge claude/* branches
+
+# claude/ 로 시작하는 브랜치에 푸시되면 main 으로 자동 머지하고 배포를 실행한다.
+on:
+  push:
+    branches: [ 'claude/**' ]
+
+concurrency:
+  group: auto-merge-claude
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge pushed branch into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff "origin/${GITHUB_REF_NAME}" -m "Auto-merge ${GITHUB_REF_NAME}"
+          git push origin main
+
+      # GITHUB_TOKEN 으로 푸시한 커밋은 다른 워크플로를 자동 실행하지 않으므로 배포를 직접 호출한다.
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
