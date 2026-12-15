@@ -60,7 +60,12 @@ const KEY = 'survey-dashboard-v1';
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd = n => '$' + (Number(n) || 0).toFixed(2);
-const krw = n => '₩' + Math.round(n).toLocaleString('ko-KR');
+const krw = n => '₩' + Math.round(n || 0).toLocaleString('ko-KR');
+const money = (n, cur) => cur === 'KRW' ? krw(n) : usd(n);
+const curOf = x => x && x.cur === 'KRW' ? 'KRW' : 'USD';
+const toKRW = (n, cur) => cur === 'KRW' ? (+n || 0) : (+n || 0) * (+state.rate || 0);
+const toUSD = n => state.rate > 0 ? n / state.rate : 0;
+const siteOf = id => state.sites.find(s => s.id === id);
 const today = () => new Date().toISOString().slice(0, 10);
 
 let state = load();
@@ -74,17 +79,18 @@ function load() {
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); render(); }
 
 function render() {
-  const bal = state.sites.reduce((a, s) => a + (+s.balance || 0), 0);
-  const withdrawn = state.withdrawals.reduce((a, w) => a + (+w.amount || 0) - (+w.fee || 0), 0);
-  const ready = state.sites.filter(s => s.balance >= s.min && s.min > 0);
   const rate = +state.rate || 0;
+  const bal = state.sites.reduce((a, s) => a + toKRW(s.balance, curOf(s)), 0);
+  const withdrawn = state.withdrawals.reduce((a, w) => a + toKRW((+w.amount || 0) - (+w.fee || 0), w.cur || curOf(siteOf(w.siteId))), 0);
+  const ready = state.sites.filter(s => s.min > 0 && s.balance >= s.min);
+  const readyKRW = ready.reduce((a, s) => a + toKRW(s.balance, curOf(s)), 0);
 
   document.getElementById('rate').value = state.rate;
   document.getElementById('summary').innerHTML = [
-    ['보유 잔액', usd(bal), krw(bal * rate)],
-    ['누적 수령', usd(withdrawn), krw(withdrawn * rate)],
-    ['총 수익', usd(bal + withdrawn), krw((bal + withdrawn) * rate)],
-    ['출금 가능', ready.length + '곳', usd(ready.reduce((a, s) => a + s.balance, 0))],
+    ['보유 잔액', krw(bal), '≈ ' + usd(toUSD(bal))],
+    ['누적 수령', krw(withdrawn), '≈ ' + usd(toUSD(withdrawn))],
+    ['총 수익', krw(bal + withdrawn), '≈ ' + usd(toUSD(bal + withdrawn))],
+    ['출금 가능', ready.length + '곳', krw(readyKRW)],
   ].map(([t, a, b]) => `<div class="bg-[#161b22] border border-slate-800 rounded-xl p-3">
       <div class="text-[11px] text-slate-400">${t}</div>
       <div class="text-lg font-black text-white">${a}</div>
@@ -101,10 +107,10 @@ function render() {
         <span class="text-[11px] px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-600/30 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${ok ? '출금 가능' : '적립 중'}</span>
       </div>
       <div class="flex items-baseline gap-2">
-        <span class="text-xl font-black text-white">${usd(s.balance)}</span>
-        <span class="text-xs text-slate-400">/ 최소 ${usd(s.min)} · ${esc(s.method || 'PayPal')}</span>
+        <span class="text-xl font-black text-white">${money(s.balance, curOf(s))}</span>
+        <span class="text-xs text-slate-400">/ 최소 ${money(s.min, curOf(s))} · ${esc(s.method || (curOf(s) === 'KRW' ? '계좌' : 'PayPal'))}</span>
         <span class="flex-1"></span>
-        <span class="text-[11px] text-slate-500">${krw(s.balance * rate)}</span>
+        <span class="text-[11px] text-slate-500">${curOf(s) === 'KRW' ? '≈ ' + usd(toUSD(s.balance)) : krw(toKRW(s.balance, 'USD'))}</span>
       </div>
       <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${ok ? 'bg-emerald-500' : 'bg-blue-500'}" style="width:${Math.min(100, r * 100)}%"></div></div>
       <div class="flex items-center gap-2 text-[11px] text-slate-500">
@@ -121,13 +127,13 @@ function render() {
     <div class="flex items-center gap-2 px-4 py-2.5 text-sm">
       <span class="text-xs text-slate-500 w-20">${esc(w.date)}</span>
       <span class="flex-1 text-slate-200">${esc(siteName(w.siteId))}</span>
-      <span class="font-bold text-white">${usd(w.amount)}</span>
-      <span class="text-[11px] text-slate-500">수수료 ${usd(w.fee)}</span>
+      <span class="font-bold text-white">${money(w.amount, w.cur || curOf(siteOf(w.siteId)))}</span>
+      <span class="text-[11px] text-slate-500">수수료 ${money(w.fee, w.cur || curOf(siteOf(w.siteId)))}</span>
       <button data-act="delwd" data-id="${w.id}" class="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-red-900">삭제</button>
     </div>`).join('') : '<div class="text-sm text-slate-500 p-5 text-center">출금 기록이 없어요.</div>';
 }
 const ratio = s => s.min > 0 ? Math.min(1, s.balance / s.min) : 0;
-const siteName = id => (state.sites.find(s => s.id === id) || { name: '(삭제된 사이트)' }).name;
+const siteName = id => (siteOf(id) || { name: '(삭제된 사이트)' }).name;
 
 // ----- 모달 -----
 const modal = document.getElementById('modal'), form = document.getElementById('modalForm');
@@ -149,12 +155,13 @@ function siteForm(s = {}) {
   openModal(s.id ? '사이트 수정' : '사이트 추가',
     field('사이트 이름', 'name', 'text', s.name, 'required') +
     field('주소 (https://...)', 'url', 'url', s.url) +
-    field('현재 잔액 ($)', 'balance', 'number', s.balance ?? 0, 'step="0.01" min="0"') +
-    field('최소 출금액 ($)', 'min', 'number', s.min ?? 0, 'step="0.01" min="0"') +
-    field('출금 수단', 'method', 'text', s.method || 'PayPal') +
+    `<label class="block text-xs text-slate-400">통화<select name="cur" class="${inp} mt-1"><option value="USD" ${curOf(s) === 'USD' ? 'selected' : ''}>달러 ($) — 해외 사이트</option><option value="KRW" ${curOf(s) === 'KRW' ? 'selected' : ''}>원 (₩) — 국내 사이트</option></select></label>` +
+    field('현재 잔액', 'balance', 'number', s.balance ?? 0, 'step="0.01" min="0"') +
+    field('최소 출금액', 'min', 'number', s.min ?? 0, 'step="0.01" min="0"') +
+    field('출금 수단 (예: PayPal, 계좌)', 'method', 'text', s.method || '') +
     field('메모', 'memo', 'text', s.memo),
     d => {
-      const rec = { ...s, id: s.id || uid(), name: d.name.trim(), url: d.url.trim(), balance: +d.balance || 0,
+      const rec = { ...s, id: s.id || uid(), name: d.name.trim(), url: d.url.trim(), cur: d.cur === 'KRW' ? 'KRW' : 'USD', balance: +d.balance || 0,
         min: +d.min || 0, method: d.method.trim(), memo: d.memo.trim(), updated: today() };
       state.sites = s.id ? state.sites.map(x => x.id === s.id ? rec : x) : [...state.sites, rec];
       save();
@@ -165,12 +172,12 @@ function wdForm() {
   openModal('출금 기록',
     `<label class="block text-xs text-slate-400">사이트<select name="siteId" class="${inp} mt-1">${state.sites.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>` +
     field('날짜', 'date', 'date', today(), 'required') +
-    field('출금액 ($)', 'amount', 'number', '', 'step="0.01" min="0" required') +
-    field('수수료 ($)', 'fee', 'number', 0, 'step="0.01" min="0"') +
+    field('출금액 (사이트 통화 기준)', 'amount', 'number', '', 'step="0.01" min="0" required') +
+    field('수수료 (같은 통화)', 'fee', 'number', 0, 'step="0.01" min="0"') +
     `<label class="flex items-center gap-2 text-xs text-slate-400"><input type="checkbox" name="deduct" checked> 해당 사이트 잔액에서 차감</label>`,
     d => {
       const amount = +d.amount || 0;
-      state.withdrawals.push({ id: uid(), siteId: d.siteId, date: d.date, amount, fee: +d.fee || 0 });
+      state.withdrawals.push({ id: uid(), siteId: d.siteId, date: d.date, amount, fee: +d.fee || 0, cur: curOf(siteOf(d.siteId)) });
       if (d.deduct) state.sites = state.sites.map(s => s.id === d.siteId ? { ...s, balance: Math.max(0, s.balance - amount), updated: today() } : s);
       save();
     });
@@ -185,7 +192,7 @@ document.addEventListener('click', e => {
   const id = b.dataset.id, s = state.sites.find(x => x.id === id);
   switch (b.dataset.act) {
     case 'edit': siteForm(s); break;
-    case 'bal': openModal(`${esc(s.name)} 잔액 갱신`, field('현재 잔액 ($)', 'balance', 'number', s.balance, 'step="0.01" min="0" required autofocus'),
+    case 'bal': openModal(`${esc(s.name)} 잔액 갱신`, field(`현재 잔액 (${curOf(s) === 'KRW' ? '₩' : '$'})`, 'balance', 'number', s.balance, 'step="0.01" min="0" required autofocus'),
       d => { s.balance = +d.balance || 0; s.updated = today(); save(); }); break;
     case 'del': if (confirm(`"${s.name}" 삭제할까요?`)) { state.sites = state.sites.filter(x => x.id !== id); save(); } break;
     case 'delwd': if (confirm('이 출금 기록을 삭제할까요?')) { state.withdrawals = state.withdrawals.filter(x => x.id !== id); save(); } break;
