@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>해외 설문 달러 대시보드</title>
+  <meta name="robots" content="noindex">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0e1117] text-slate-200 antialiased min-h-screen py-6 px-4 flex flex-col items-center">
+<main class="w-full max-w-3xl space-y-5">
+
+  <header class="space-y-1">
+    <h1 class="text-2xl font-black text-white">💵 해외 설문 달러 대시보드</h1>
+    <p class="text-xs text-slate-400">잔액·출금 가능 여부·출금 내역을 한 화면에. 데이터는 이 브라우저(localStorage)에만 저장돼요. 비밀번호는 절대 입력하지 마세요.</p>
+  </header>
+
+  <!-- 요약 -->
+  <section class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="summary"></section>
+
+  <!-- 환율 / 백업 -->
+  <section class="flex flex-wrap items-center gap-2 bg-[#161b22] border border-slate-800 rounded-xl p-3 text-xs">
+    <label class="text-slate-400">환율 (₩/$)</label>
+    <input id="rate" type="number" min="0" step="1" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1">
+    <span class="flex-1"></span>
+    <button id="exportBtn" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700">내보내기</button>
+    <label class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 cursor-pointer">가져오기
+      <input id="importFile" type="file" accept="application/json" class="hidden">
+    </label>
+  </section>
+
+  <!-- 사이트 목록 -->
+  <section class="space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="font-extrabold text-white">사이트별 현황</h2>
+      <button id="addSiteBtn" class="text-xs px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">+ 사이트 추가</button>
+    </div>
+    <div id="sites" class="space-y-3"></div>
+  </section>
+
+  <!-- 출금 내역 -->
+  <section class="space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="font-extrabold text-white">출금 내역</h2>
+      <button id="addWdBtn" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">+ 출금 기록</button>
+    </div>
+    <div id="withdrawals" class="bg-[#161b22] border border-slate-800 rounded-xl divide-y divide-slate-800"></div>
+  </section>
+
+  <p class="text-[11px] text-slate-600 pt-4">※ 설문 사이트 수익은 대체로 시급이 낮고 국가별 참여 제한이 있어요. 추천인 링크 중심의 홍보 글은 주의해서 보세요.</p>
+</main>
+
+<!-- 모달 -->
+<div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+  <form id="modalForm" class="w-full max-w-sm bg-[#161b22] border border-slate-700 rounded-2xl p-5 space-y-3"></form>
+</div>
+
+<script>
+const KEY = 'survey-dashboard-v1';
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = n => '$' + (Number(n) || 0).toFixed(2);
+const krw = n => '₩' + Math.round(n).toLocaleString('ko-KR');
+const today = () => new Date().toISOString().slice(0, 10);
+
+let state = load();
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.sites) && Array.isArray(s.withdrawals)) return { rate: 1400, ...s };
+  } catch (e) {}
+  return { rate: 1400, sites: [], withdrawals: [] };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); render(); }
+
+function render() {
+  const bal = state.sites.reduce((a, s) => a + (+s.balance || 0), 0);
+  const withdrawn = state.withdrawals.reduce((a, w) => a + (+w.amount || 0) - (+w.fee || 0), 0);
+  const ready = state.sites.filter(s => s.balance >= s.min && s.min > 0);
+  const rate = +state.rate || 0;
+
+  document.getElementById('rate').value = state.rate;
+  document.getElementById('summary').innerHTML = [
+    ['보유 잔액', usd(bal), krw(bal * rate)],
+    ['누적 수령', usd(withdrawn), krw(withdrawn * rate)],
+    ['총 수익', usd(bal + withdrawn), krw((bal + withdrawn) * rate)],
+    ['출금 가능', ready.length + '곳', usd(ready.reduce((a, s) => a + s.balance, 0))],
+  ].map(([t, a, b]) => `<div class="bg-[#161b22] border border-slate-800 rounded-xl p-3">
+      <div class="text-[11px] text-slate-400">${t}</div>
+      <div class="text-lg font-black text-white">${a}</div>
+      <div class="text-[11px] text-slate-500">${b}</div></div>`).join('');
+
+  const sites = [...state.sites].sort((a, b) => ratio(b) - ratio(a));
+  document.getElementById('sites').innerHTML = sites.length ? sites.map(s => {
+    const r = ratio(s), ok = s.min > 0 && s.balance >= s.min;
+    const link = /^https?:\/\//i.test(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline text-[11px]">열기 ↗</a>` : '';
+    return `<div class="bg-[#161b22] border ${ok ? 'border-emerald-600' : 'border-slate-800'} rounded-xl p-4 space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">${esc(s.name)}</span>${link}
+        <span class="flex-1"></span>
+        <span class="text-[11px] px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-600/30 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${ok ? '출금 가능' : '적립 중'}</span>
+      </div>
+      <div class="flex items-baseline gap-2">
+        <span class="text-xl font-black text-white">${usd(s.balance)}</span>
+        <span class="text-xs text-slate-400">/ 최소 ${usd(s.min)} · ${esc(s.method || 'PayPal')}</span>
+        <span class="flex-1"></span>
+        <span class="text-[11px] text-slate-500">${krw(s.balance * rate)}</span>
+      </div>
+      <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${ok ? 'bg-emerald-500' : 'bg-blue-500'}" style="width:${Math.min(100, r * 100)}%"></div></div>
+      <div class="flex items-center gap-2 text-[11px] text-slate-500">
+        <span>갱신 ${esc(s.updated || '-')}</span>${s.memo ? `<span>· ${esc(s.memo)}</span>` : ''}
+        <span class="flex-1"></span>
+        <button data-act="bal" data-id="${s.id}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">잔액 갱신</button>
+        <button data-act="edit" data-id="${s.id}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">수정</button>
+        <button data-act="del" data-id="${s.id}" class="px-2 py-1 rounded bg-slate-800 hover:bg-red-900 text-slate-200">삭제</button>
+      </div></div>`;
+  }).join('') : '<div class="text-sm text-slate-500 bg-[#161b22] border border-slate-800 rounded-xl p-6 text-center">아직 등록된 사이트가 없어요. “+ 사이트 추가”로 시작하세요.</div>';
+
+  const wds = [...state.withdrawals].sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('withdrawals').innerHTML = wds.length ? wds.map(w => `
+    <div class="flex items-center gap-2 px-4 py-2.5 text-sm">
+      <span class="text-xs text-slate-500 w-20">${esc(w.date)}</span>
+      <span class="flex-1 text-slate-200">${esc(siteName(w.siteId))}</span>
+      <span class="font-bold text-white">${usd(w.amount)}</span>
+      <span class="text-[11px] text-slate-500">수수료 ${usd(w.fee)}</span>
+      <button data-act="delwd" data-id="${w.id}" class="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-red-900">삭제</button>
+    </div>`).join('') : '<div class="text-sm text-slate-500 p-5 text-center">출금 기록이 없어요.</div>';
+}
+const ratio = s => s.min > 0 ? Math.min(1, s.balance / s.min) : 0;
+const siteName = id => (state.sites.find(s => s.id === id) || { name: '(삭제된 사이트)' }).name;
+
+// ----- 모달 -----
+const modal = document.getElementById('modal'), form = document.getElementById('modalForm');
+const inp = 'w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-sm';
+function field(label, name, type = 'text', val = '', extra = '') {
+  return `<label class="block text-xs text-slate-400">${label}<input name="${name}" type="${type}" value="${esc(val)}" ${extra} class="${inp} mt-1"></label>`;
+}
+function openModal(title, body, onSubmit) {
+  form.innerHTML = `<h3 class="font-bold text-white">${title}</h3>${body}
+    <div class="flex gap-2 pt-2"><button type="button" id="cancel" class="flex-1 py-2 rounded-lg bg-slate-800 text-sm">취소</button>
+    <button class="flex-1 py-2 rounded-lg bg-blue-600 text-white text-sm font-bold">저장</button></div>`;
+  form.onsubmit = e => { e.preventDefault(); onSubmit(Object.fromEntries(new FormData(form))); modal.classList.add('hidden'); };
+  form.querySelector('#cancel').onclick = () => modal.classList.add('hidden');
+  modal.classList.remove('hidden');
+}
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+
+function siteForm(s = {}) {
+  openModal(s.id ? '사이트 수정' : '사이트 추가',
+    field('사이트 이름', 'name', 'text', s.name, 'required') +
+    field('주소 (https://...)', 'url', 'url', s.url) +
+    field('현재 잔액 ($)', 'balance', 'number', s.balance ?? 0, 'step="0.01" min="0"') +
+    field('최소 출금액 ($)', 'min', 'number', s.min ?? 0, 'step="0.01" min="0"') +
+    field('출금 수단', 'method', 'text', s.method || 'PayPal') +
+    field('메모', 'memo', 'text', s.memo),
+    d => {
+      const rec = { ...s, id: s.id || uid(), name: d.name.trim(), url: d.url.trim(), balance: +d.balance || 0,
+        min: +d.min || 0, method: d.method.trim(), memo: d.memo.trim(), updated: today() };
+      state.sites = s.id ? state.sites.map(x => x.id === s.id ? rec : x) : [...state.sites, rec];
+      save();
+    });
+}
+function wdForm() {
+  if (!state.sites.length) return alert('먼저 사이트를 추가하세요.');
+  openModal('출금 기록',
+    `<label class="block text-xs text-slate-400">사이트<select name="siteId" class="${inp} mt-1">${state.sites.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>` +
+    field('날짜', 'date', 'date', today(), 'required') +
+    field('출금액 ($)', 'amount', 'number', '', 'step="0.01" min="0" required') +
+    field('수수료 ($)', 'fee', 'number', 0, 'step="0.01" min="0"') +
+    `<label class="flex items-center gap-2 text-xs text-slate-400"><input type="checkbox" name="deduct" checked> 해당 사이트 잔액에서 차감</label>`,
+    d => {
+      const amount = +d.amount || 0;
+      state.withdrawals.push({ id: uid(), siteId: d.siteId, date: d.date, amount, fee: +d.fee || 0 });
+      if (d.deduct) state.sites = state.sites.map(s => s.id === d.siteId ? { ...s, balance: Math.max(0, s.balance - amount), updated: today() } : s);
+      save();
+    });
+}
+
+// ----- 이벤트 -----
+document.getElementById('addSiteBtn').onclick = () => siteForm();
+document.getElementById('addWdBtn').onclick = wdForm;
+document.getElementById('rate').onchange = e => { state.rate = +e.target.value || 0; save(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.dataset.id, s = state.sites.find(x => x.id === id);
+  switch (b.dataset.act) {
+    case 'edit': siteForm(s); break;
+    case 'bal': openModal(`${esc(s.name)} 잔액 갱신`, field('현재 잔액 ($)', 'balance', 'number', s.balance, 'step="0.01" min="0" required autofocus'),
+      d => { s.balance = +d.balance || 0; s.updated = today(); save(); }); break;
+    case 'del': if (confirm(`"${s.name}" 삭제할까요?`)) { state.sites = state.sites.filter(x => x.id !== id); save(); } break;
+    case 'delwd': if (confirm('이 출금 기록을 삭제할까요?')) { state.withdrawals = state.withdrawals.filter(x => x.id !== id); save(); } break;
+  }
+});
+document.getElementById('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `survey-dashboard-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById('importFile').onchange = async e => {
+  try {
+    const s = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(s.sites) || !Array.isArray(s.withdrawals)) throw 0;
+    if (confirm('현재 데이터를 가져온 파일로 덮어쓸까요?')) { state = { rate: 1400, ...s }; save(); }
+  } catch { alert('올바른 백업 파일이 아니에요.'); }
+  e.target.value = '';
+};
+
+render();
+</script>
+</body>
+</html>
