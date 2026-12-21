@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026.12.20 13:33",
+  "lastUpdated": "2026.12.21 13:59",
   "ranks": [
     {
       "id": "yt1",
@@ -18,12 +18,12 @@
       },
       "rankChange": "▲1",
       "followers": {
-        "ko": "254만 뷰",
-        "en": "2548K views"
+        "ko": "377만 뷰",
+        "en": "3777K views"
       },
       "weeklyGrowth": {
-        "ko": "+50만",
-        "en": "+500K"
+        "ko": "+75만",
+        "en": "+750K"
       },
       "headline": {
         "ko": "[MV] ABM - '귀귀・강강술래' (feat. 오토마치 우나, 카사네 테토, 구미)",
@@ -55,12 +55,12 @@
       },
       "rankChange": "▲2",
       "followers": {
-        "ko": "200만 뷰",
-        "en": "2000K views"
+        "ko": "221만 뷰",
+        "en": "2218K views"
       },
       "weeklyGrowth": {
-        "ko": "+40만",
-        "en": "+400K"
+        "ko": "+44만",
+        "en": "+440K"
       },
       "headline": {
         "ko": "≪어벤져스: 둠스데이≫ 스포일러 리뷰 & 떡밥 총정리",
@@ -82,28 +82,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "랄로",
-        "en": "랄로"
+        "ko": "튜브김민교",
+        "en": "튜브김민교"
       },
-      "handle": "@랄로",
+      "handle": "@튜브김민교",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲3",
       "followers": {
-        "ko": "70만 뷰",
-        "en": "707K views"
+        "ko": "59만 뷰",
+        "en": "599K views"
       },
       "weeklyGrowth": {
-        "ko": "+14만",
-        "en": "+140K"
+        "ko": "+11만",
+        "en": "+110K"
       },
       "headline": {
-        "ko": "증스데이",
-        "en": "증스데이"
+        "ko": "'허수에서 하수' 미드 역체감에 터져버린 감독님의 폭언｜SLL EP.17",
+        "en": "'허수에서 하수' 미드 역체감에 터져버린 감독님의 폭언｜SLL EP.17"
       },
-      "viralTopic": "#랄로 #인기급상승",
+      "viralTopic": "#튜브김민교 #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -119,28 +119,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "정 점 - Topic",
-        "en": "정 점 - Topic"
+        "ko": "WIZ - Topic",
+        "en": "WIZ - Topic"
       },
-      "handle": "@정_점_-_Topic",
+      "handle": "@WIZ_-_Topic",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲4",
       "followers": {
-        "ko": "9만 뷰",
-        "en": "93K views"
+        "ko": "18만 뷰",
+        "en": "184K views"
       },
       "weeklyGrowth": {
-        "ko": "+1만",
-        "en": "+10K"
+        "ko": "+3만",
+        "en": "+30K"
       },
       "headline": {
-        "ko": "영원을 너와 함께",
-        "en": "영원을 너와 함께"
+        "ko": "Don't call it love",
+        "en": "Don't call it love"
       },
-      "viralTopic": "#정점-Topic #인기급상승",
+      "viralTopic": "#WIZ-Topic #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -156,28 +156,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "CLIFF STUDIO",
-        "en": "CLIFF STUDIO"
+        "ko": "Netflix Korea 넷플릭스 코리아",
+        "en": "Netflix Korea 넷플릭스 코리아"
       },
-      "handle": "@CLIFF_STUDIO",
+      "handle": "@Netflix_Korea_넷플릭스_코",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲5",
       "followers": {
-        "ko": "12만 뷰",
-        "en": "122K views"
+        "ko": "17만 뷰",
+        "en": "176K views"
       },
       "weeklyGrowth": {
-        "ko": "+2만",
-        "en": "+20K"
+        "ko": "+3만",
+        "en": "+30K"
       },
       "headline": {
-        "ko": "《OUT OF LINE》 크리스마스 특별편 예고편 | CHRISTMAS SPECIAL TRAILER | BL AI Drama",
-        "en": "《OUT OF LINE》 크리스마스 특별편 예고편 | CHRISTMAS SPECIAL TRAILER | BL AI Drama"
+        "ko": "천천히 강렬하게 | 파트 3 예고편 | 넷플릭스",
+        "en": "천천히 강렬하게 | 파트 3 예고편 | 넷플릭스"
       },
-      "viralTopic": "#CLIFFSTUDIO #인기급상승",
+      "viralTopic": "#NetflixKorea넷플릭 #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
