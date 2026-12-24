@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026.12.23 14:38",
+  "lastUpdated": "2026.12.24 14:41",
   "ranks": [
     {
       "id": "yt1",
@@ -8,28 +8,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "엠씨더맥스(M.C THE MAX) - Topic",
-        "en": "엠씨더맥스(M.C THE MAX) - Topic"
+        "ko": "Release - Topic",
+        "en": "Release - Topic"
       },
-      "handle": "@엠씨더맥스(M.C_THE_MAX)_-",
+      "handle": "@Release_-_Topic",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲1",
       "followers": {
-        "ko": "19만 뷰",
-        "en": "193K views"
+        "ko": "31만 뷰",
+        "en": "316K views"
       },
       "weeklyGrowth": {
-        "ko": "+3만",
-        "en": "+30K"
+        "ko": "+6만",
+        "en": "+60K"
       },
       "headline": {
-        "ko": "Winter",
-        "en": "Winter"
+        "ko": "Love Options",
+        "en": "Love Options"
       },
-      "viralTopic": "#엠씨더맥스(M.CTHEMAX #인기급상승",
+      "viralTopic": "#Release-Topic #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -55,12 +55,12 @@
       },
       "rankChange": "▲2",
       "followers": {
-        "ko": "60만 뷰",
-        "en": "609K views"
+        "ko": "156만 뷰",
+        "en": "1568K views"
       },
       "weeklyGrowth": {
-        "ko": "+12만",
-        "en": "+120K"
+        "ko": "+31만",
+        "en": "+310K"
       },
       "headline": {
         "ko": "[젤다의 전설] 공식 예고편",
@@ -82,28 +82,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "이도원",
-        "en": "이도원"
+        "ko": "튜브김민교",
+        "en": "튜브김민교"
       },
-      "handle": "@이도원",
+      "handle": "@튜브김민교",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲3",
       "followers": {
-        "ko": "48만 뷰",
-        "en": "486K views"
+        "ko": "77만 뷰",
+        "en": "771K views"
       },
       "weeklyGrowth": {
-        "ko": "+9만",
-        "en": "+90K"
+        "ko": "+15만",
+        "en": "+150K"
       },
       "headline": {
-        "ko": "또 돌아온 리썰컴퍼니",
-        "en": "또 돌아온 리썰컴퍼니"
+        "ko": "SLL 4강에서 성사된 상교록｜SLL EP.18",
+        "en": "SLL 4강에서 성사된 상교록｜SLL EP.18"
       },
-      "viralTopic": "#이도원 #인기급상승",
+      "viralTopic": "#튜브김민교 #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -119,28 +119,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "KYOE - Topic",
-        "en": "KYOE - Topic"
+        "ko": "Jeon Sang Keun - Topic",
+        "en": "Jeon Sang Keun - Topic"
       },
-      "handle": "@KYOE_-_Topic",
+      "handle": "@Jeon_Sang_Keun_-_Top",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲4",
       "followers": {
-        "ko": "50만 뷰",
-        "en": "508K views"
+        "ko": "4만 뷰",
+        "en": "47K views"
       },
       "weeklyGrowth": {
-        "ko": "+10만",
-        "en": "+100K"
+        "ko": "+1만",
+        "en": "+10K"
       },
       "headline": {
-        "ko": "그땐 왜 몰랐던거야 (feat. 이윤희)",
-        "en": "그땐 왜 몰랐던거야 (feat. 이윤희)"
+        "ko": "Trying to say goodbye",
+        "en": "Trying to say goodbye"
       },
-      "viralTopic": "#KYOE-Topic #인기급상승",
+      "viralTopic": "#JeonSangKeun-To #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -166,12 +166,12 @@
       },
       "rankChange": "▲5",
       "followers": {
-        "ko": "75만 뷰",
-        "en": "758K views"
+        "ko": "85만 뷰",
+        "en": "857K views"
       },
       "weeklyGrowth": {
-        "ko": "+15만",
-        "en": "+150K"
+        "ko": "+17만",
+        "en": "+170K"
       },
       "headline": {
         "ko": "천천히 강렬하게 | 파트 3 예고편 | 넷플릭스",
