@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026.12.31 14:51",
+  "lastUpdated": "2027.01.01 15:14",
   "ranks": [
     {
       "id": "yt1",
@@ -18,12 +18,12 @@
       },
       "rankChange": "▲1",
       "followers": {
-        "ko": "18만 뷰",
-        "en": "181K views"
+        "ko": "30만 뷰",
+        "en": "301K views"
       },
       "weeklyGrowth": {
-        "ko": "+3만",
-        "en": "+30K"
+        "ko": "+6만",
+        "en": "+60K"
       },
       "headline": {
         "ko": "Hide Me",
@@ -45,28 +45,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "Netflix Korea 넷플릭스 코리아",
-        "en": "Netflix Korea 넷플릭스 코리아"
+        "ko": "동수칸TV",
+        "en": "동수칸TV"
       },
-      "handle": "@Netflix_Korea_넷플릭스_코",
+      "handle": "@동수칸TV",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲2",
       "followers": {
-        "ko": "11만 뷰",
-        "en": "114K views"
+        "ko": "76만 뷰",
+        "en": "767K views"
       },
       "weeklyGrowth": {
-        "ko": "+2만",
-        "en": "+20K"
+        "ko": "+15만",
+        "en": "+150K"
       },
       "headline": {
-        "ko": "의원님이 보우하사 | 공식 예고편 | 넷플릭스",
-        "en": "의원님이 보우하사 | 공식 예고편 | 넷플릭스"
+        "ko": "복귀 첫날부터 해체 위기인 산악회 ㅋㅋㅋㅋㅋ",
+        "en": "복귀 첫날부터 해체 위기인 산악회 ㅋㅋㅋㅋㅋ"
       },
-      "viralTopic": "#NetflixKorea넷플릭 #인기급상승",
+      "viralTopic": "#동수칸TV #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -82,28 +82,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "랄로",
-        "en": "랄로"
+        "ko": "So Soo Bin - Topic",
+        "en": "So Soo Bin - Topic"
       },
-      "handle": "@랄로",
+      "handle": "@So_Soo_Bin_-_Topic",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲3",
       "followers": {
-        "ko": "86만 뷰",
-        "en": "864K views"
+        "ko": "11만 뷰",
+        "en": "111K views"
       },
       "weeklyGrowth": {
-        "ko": "+17만",
-        "en": "+170K"
+        "ko": "+2만",
+        "en": "+20K"
       },
       "headline": {
-        "ko": "날 막지마요",
-        "en": "날 막지마요"
+        "ko": "Beyond",
+        "en": "Beyond"
       },
-      "viralTopic": "#랄로 #인기급상승",
+      "viralTopic": "#SoSooBin-Topic #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -119,28 +119,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "PATEKO - Topic",
-        "en": "PATEKO - Topic"
+        "ko": "랄로",
+        "en": "랄로"
       },
-      "handle": "@PATEKO_-_Topic",
+      "handle": "@랄로",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲4",
       "followers": {
-        "ko": "27만 뷰",
-        "en": "278K views"
+        "ko": "110만 뷰",
+        "en": "1109K views"
       },
       "weeklyGrowth": {
-        "ko": "+5만",
-        "en": "+50K"
+        "ko": "+22만",
+        "en": "+220K"
       },
       "headline": {
-        "ko": "Because I Will",
-        "en": "Because I Will"
+        "ko": "날 막지마요",
+        "en": "날 막지마요"
       },
-      "viralTopic": "#PATEKO-Topic #인기급상승",
+      "viralTopic": "#랄로 #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
@@ -156,28 +156,28 @@
       "platformBadge": "YouTube",
       "platformColor": "bg-red-500/10 text-red-400 border-red-500/30",
       "creatorName": {
-        "ko": "근가놈",
-        "en": "근가놈"
+        "ko": "PATEKO - Topic",
+        "en": "PATEKO - Topic"
       },
-      "handle": "@근가놈",
+      "handle": "@PATEKO_-_Topic",
       "categoryTag": {
         "ko": "주간 급상승",
         "en": "Trending"
       },
       "rankChange": "▲5",
       "followers": {
-        "ko": "79만 뷰",
-        "en": "797K views"
+        "ko": "43만 뷰",
+        "en": "439K views"
       },
       "weeklyGrowth": {
-        "ko": "+15만",
-        "en": "+150K"
+        "ko": "+8만",
+        "en": "+80K"
       },
       "headline": {
-        "ko": "어떤 포켓몬이 설정상 제일 강할까?【전설&환상의 포켓몬 설정상 강함 순위】",
-        "en": "어떤 포켓몬이 설정상 제일 강할까?【전설&환상의 포켓몬 설정상 강함 순위】"
+        "ko": "Because I Will",
+        "en": "Because I Will"
       },
-      "viralTopic": "#근가놈 #인기급상승",
+      "viralTopic": "#PATEKO-Topic #인기급상승",
       "growthFactor": {
         "ko": "실시간 급상승 알고리즘 및 높은 완청률 기반 트래픽 폭발.",
         "en": "Surged via recommendation algorithms."
